@@ -140,6 +140,7 @@ export const photoProjects: PhotoProject[] = [
   { id: 'wildlife-03', title: 'Wildlife 03', category: 'Wildlife Photography', imageUrl: '/photos/wildlife/DSC01299.jpg' },
   { id: 'wildlife-04', title: 'Wildlife 04', category: 'Wildlife Photography', imageUrl: '/photos/wildlife/DSC01643%20(1).jpg' },
   { id: 'wildlife-05', title: 'Wildlife 05', category: 'Wildlife Photography', imageUrl: '/photos/wildlife/file_00000000443481faa3ded7e13c92a760.jpg' },
+  { id: 'wildlife-06', title: 'Wildlife 06', category: 'Wildlife Photography', imageUrl: '/photos/wildlife/DSC02079%20(1).jpg.jpeg' },
 
   // 05 — Architecture Photography
   { id: 'arch-01', title: 'Architecture 01', category: 'Architecture Photography', imageUrl: '/photos/architecture/DSC00903.jpg', featured: true },
