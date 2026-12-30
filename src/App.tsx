@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Volume2, VolumeX, Laptop, Camera, ChevronDown } from 'lucide-react';
 import { StudioScene, type ActiveFocus } from './components/three/StudioScene';
@@ -44,10 +44,22 @@ export function App() {
     }, 180);
   }, []);
 
+  useEffect(() => {
+    const onPopState = () => {
+      setView('home');
+      setSelectedCategory(null);
+      setZoomTarget('none');
+      setActiveFocus('none');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   const openVideoPortfolio = useCallback((category: string | null = null) => {
     setZoomTarget('laptop');
     setSelectedCategory(category);
     window.setTimeout(() => {
+      window.history.pushState({ view: 'videos' }, '');
       setView('videos');
       setZoomTarget('none');
       setActiveFocus('none');
@@ -59,11 +71,21 @@ export function App() {
     setZoomTarget('camera');
     setSelectedCategory(category);
     window.setTimeout(() => {
+      window.history.pushState({ view: 'photos' }, '');
       setView('photos');
       setZoomTarget('none');
       setActiveFocus('none');
       window.scrollTo({ top: 0 });
     }, 580);
+  }, []);
+
+  const handleBackToHome = useCallback(() => {
+    if (window.history.state?.view === 'videos' || window.history.state?.view === 'photos') {
+      window.history.back();
+    } else {
+      setView('home');
+      setSelectedCategory(null);
+    }
   }, []);
 
   const handleToggleSound = () => {
@@ -80,10 +102,7 @@ export function App() {
           <VideoGallery
             key="video-gallery"
             initialCategory={selectedCategory}
-            onBack={() => {
-              setView('home');
-              setSelectedCategory(null);
-            }}
+            onBack={handleBackToHome}
           />
         )}
 
@@ -91,10 +110,7 @@ export function App() {
           <PhotoGallery
             key="photo-gallery"
             initialCategory={selectedCategory}
-            onBack={() => {
-              setView('home');
-              setSelectedCategory(null);
-            }}
+            onBack={handleBackToHome}
           />
         )}
 
